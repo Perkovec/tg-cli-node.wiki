@@ -1,3 +1,9 @@
+Classes:
+- [TelegramAPI](#class-telegramapi)
+- [Connection](#class-connection)
+- [Message](#class-message)
+- [Peer](#class-peer)
+
 ## TelegramAPI
 > Init tg-cli wrapper.
 
@@ -103,7 +109,7 @@ Send document from `path` to `peer`.
 ### Instance Events
 #### Event: 'message'
 Returns:
-- `message` Message
+- `message` [Message](#class-message)
 
 #### Event: 'disconnect'
 Emitted when `Connection` close connection with `tg-cli` process.
@@ -113,3 +119,71 @@ Returns:
 - 'error' Object
 
 Emitted when handled error.
+
+## Class: Message
+
+### Instance Methods
+#### `msg.send(message)`
+- `message` String
+
+Send `message`.
+
+#### `msg.reply(message)`
+- `message` String
+
+Reply to current message with `message`.
+
+#### `msg.deleteMsg()`
+Delete current message.
+
+#### `msg.sendImage(path)`
+- `path` String
+
+Send image from `path`.
+
+#### `msg.sendDocument(path)`
+- `path` String
+
+Send document from `path`.
+
+### Instance Properties
+- `service` String
+- `event` String
+- `reply_id` String
+- `id` String
+- `from` [Peer](#class-peer)
+- `to` [Peer](#class-peer)
+- `flags` Integer
+- `out` Boolean
+- `unread` Boolean
+- `date` Integer
+- `text` String
+
+## Class: Peer
+
+### Instance Methods
+#### `peer.send(message)`
+- `message` String
+
+Send `message`.
+
+#### `peer.sendImage(path)`
+- `path` String
+
+Send image from `path`.
+
+#### `peer.sendDocument(path)`
+- `path` String
+
+Send document from `path`.
+
+### Instance Properties
+- `peer_id` Integer
+- `id` String
+- `phone` String
+- `peer_type` String
+- `flags` Integer
+- `first_name` String
+- `last_name` String
+- `print_name` String
+- `username` String

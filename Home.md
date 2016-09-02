@@ -1,1 +1,1 @@
-Welcome to the tg-cli-node wiki!
+[Docs](https://github.com/Perkovec/tg-cli-node/wiki/Documentation)

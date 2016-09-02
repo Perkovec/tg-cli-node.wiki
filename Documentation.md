@@ -128,7 +128,7 @@ Send document from `path` to `peer`.
 
 #### `connection.contactList()`
 Returns:
-- `Promise` => `[Peer](#class-peer)[]`
+- `Promise` => [`Peer`](#class-peer)`[]`
 ```javascript
 connection.on('message', msg => {
   if (msg.text === 'ping') {
@@ -142,7 +142,7 @@ Get contact list.
 
 #### `connection.dialogList()`
 Returns:
-- `Promise` => `[Peer](#class-peer)[]`
+- `Promise` => [`Peer`](#class-peer)`[]`
 ```javascript
 connection.on('message', msg => {
   if (msg.text === 'ping') {

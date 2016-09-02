@@ -126,6 +126,34 @@ connection.on('message', msg => {
 ```
 Send document from `path` to `peer`.
 
+#### `connection.contactList()`
+Returns:
+- `Promise` => `[Peer](#class-peer)[]`
+```javascript
+connection.on('message', msg => {
+  if (msg.text === 'ping') {
+    connection.contactList().then(data => {
+      console.log(data[0]);
+    });
+  }
+});
+```
+Get contact list.
+
+#### `connection.dialogList()`
+Returns:
+- `Promise` => `[Peer](#class-peer)[]`
+```javascript
+connection.on('message', msg => {
+  if (msg.text === 'ping') {
+    connection.dialogList().then(data => {
+      console.log(data[0]);
+    });
+  }
+});
+```
+Get dialog list.
+
 ### Instance Events
 #### Event: 'message'
 Returns:
@@ -240,3 +268,8 @@ Send document from `path`.
 - `last_name` String
 - `print_name` String
 - `username` String
+- `title` String
+- `members_num` Integer
+- `kicked_count` Integer
+- `participants_count` Integer
+- `admins_count` Integer

@@ -10,6 +10,15 @@ connection.on('message', msg => {
 ```
 Send `message`.
 
+#### `msg.forward(peer)`
+- `peer` String
+```javascript
+connection.on('message', msg => {
+  msg.forward(msg.to.print_name);
+});
+```
+Forward current message to `peer`.
+
 #### `msg.reply(message)`
 - `message` String
 ```javascript

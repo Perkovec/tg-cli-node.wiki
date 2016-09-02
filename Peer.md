@@ -10,6 +10,15 @@ connection.on('message', msg => {
 ```
 Send `message`.
 
+#### `peer.forward(message_id)`
+- `message_id` String
+```javascript
+connection.on('message', msg => {
+  msg.to.forward(msg.id);
+});
+```
+Forward current message by `message_id` to current peer.
+
 #### `peer.sendImage(path)`
 - `path` String
 ```javascript

@@ -80,30 +80,50 @@ Client.connect(connection => {
 #### `connection.send(peer, message)`
 - `peer` String
 - `message` String
-
+```javascript
+connection.on('message', msg => {
+  connection.send(msg.to.print_name, 'pong');
+});
+```
 Send `message` to `peer`.
 
 #### `connection.reply(reply_id, message)`
 - `reply_id` String
 - `message` String
-
+```javascript
+connection.on('message', msg => {
+  connection.reply(msg.id, 'pong');
+});
+```
 Reply to message by id with `message`.
 
 #### `connection.deleteMsg(message_id)`
 - `message_id` String
-
+```javascript
+connection.on('message', msg => {
+  connection.deleteMsg(msg.id);
+});
+```
 Delete message by `message_id`.
 
 #### `connection.sendImage(peer, path)`
 - `peer` String
 - `path` String
-
+```javascript
+connection.on('message', msg => {
+  connection.sendImage(msg.to.print_name, 'telegram.png');
+});
+```
 Send image from `path` to `peer`.
 
 #### `connection.sendDocument(peer, path)`
 - `peer` String
 - `path` String
-
+```javascript
+connection.on('message', msg => {
+  connection.sendDocument(msg.to.print_name, 'telegram.txt');
+});
+```
 Send document from `path` to `peer`.
 
 ### Instance Events
@@ -125,25 +145,46 @@ Emitted when handled error.
 ### Instance Methods
 #### `msg.send(message)`
 - `message` String
-
+```javascript
+connection.on('message', msg => {
+  msg.send('pong');
+});
+```
 Send `message`.
 
 #### `msg.reply(message)`
 - `message` String
-
+```javascript
+connection.on('message', msg => {
+  msg.reply('pong');
+});
+```
 Reply to current message with `message`.
 
 #### `msg.deleteMsg()`
 Delete current message.
+```javascript
+connection.on('message', msg => {
+  msg.deleteMsg();
+});
+```
 
 #### `msg.sendImage(path)`
 - `path` String
-
+```javascript
+connection.on('message', msg => {
+  msg.sendImage('telegram.png');
+});
+```
 Send image from `path`.
 
 #### `msg.sendDocument(path)`
 - `path` String
-
+```javascript
+connection.on('message', msg => {
+  msg.sendDocument('telegram.txt');
+});
+```
 Send document from `path`.
 
 ### Instance Properties
@@ -164,17 +205,29 @@ Send document from `path`.
 ### Instance Methods
 #### `peer.send(message)`
 - `message` String
-
+```javascript
+connection.on('message', msg => {
+  msg.to.send('pong');
+});
+```
 Send `message`.
 
 #### `peer.sendImage(path)`
 - `path` String
-
+```javascript
+connection.on('message', msg => {
+  msg.to.sendImage('telegram.png');
+});
+```
 Send image from `path`.
 
 #### `peer.sendDocument(path)`
 - `path` String
-
+```javascript
+connection.on('message', msg => {
+  msg.to.sendDocument('telegram.txt');
+});
+```
 Send document from `path`.
 
 ### Instance Properties

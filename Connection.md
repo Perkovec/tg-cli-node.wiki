@@ -76,6 +76,17 @@ connection.on('message', msg => {
 ```
 Send document from `path` to `peer`.
 
+#### `connection.userInfo(peer_id)`
+- `peer_id` String
+```javascript
+connection.on('message', msg => {
+  connection.userInfo(msg.from.id).then(data => {
+    console.log(data)
+  });
+});
+```
+Get info about user by `peer_id`.
+
 #### `connection.contactList()`
 Returns:
 - `Promise` => [`Peer`](https://github.com/Perkovec/tg-cli-node/wiki/Peer)`[]`

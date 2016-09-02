@@ -27,6 +27,16 @@ connection.on('message', msg => {
 ```
 Send `message` to `peer`.
 
+#### `connection.forward(peer, message_id)`
+- `peer` String
+- `message_id` String
+```javascript
+connection.on('message', msg => {
+  connection.forward(msg.to.print_name, msg.id);
+});
+```
+Forward message by `message_id` to `peer`.
+
 #### `connection.reply(reply_id, message)`
 - `reply_id` String
 - `message` String
